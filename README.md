@@ -1,5 +1,8 @@
 # Buybay — Online Marketplace (Django)
 
+[![CI](https://github.com/habibmustapha/Buybay/actions/workflows/ci.yml/badge.svg)](https://github.com/habibmustapha/Buybay/actions/workflows/ci.yml)
+![Django](https://img.shields.io/badge/Django-5.0-092E20?logo=django&logoColor=white)
+
 A classifieds-style marketplace where users post listings for cars, real estate, electronics, clothing, home appliances, accessories and spare parts. Car and real-estate listings go through a moderation step before they appear publicly.
 
 ## Features
@@ -57,6 +60,7 @@ All secrets are read from environment variables — nothing sensitive is stored 
 | `DJANGO_DEBUG` | `True` for local development |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated host names |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | MySQL connection |
+| `DB_ENGINE=sqlite` | Optional: use a local SQLite file instead of MySQL (used by CI) |
 
 ## Project Structure
 
