@@ -1,55 +1,87 @@
-# Buybay — Online Marketplace
+# Buybay — Online Marketplace (Django)
 
-Buybay is a Django-based online marketplace designed to connect buyers and sellers through a single platform. It supports consumer-to-consumer and business-to-consumer listings across several product categories.
+A classifieds-style marketplace where users post listings for cars, real estate, electronics, clothing, home appliances, accessories and spare parts. Car and real-estate listings go through a moderation step before they appear publicly.
 
 ## Features
 
-- **Marketplace listings:** Browse and explore products and property listings.
-- **Multiple categories:** Cars, real estate, laptops and phones, clothing, accessories, home appliances, and spare parts.
-- **User accounts:** Registration and profile-related functionality.
-- **Listing management:** Submit listings with product details, descriptions, prices, and images.
-- **Moderation workflow:** Listings can be reviewed and approved before appearing in selected marketplace views.
-- **Search:** Search functionality for marketplace listings.
-- **Django administration:** Built on Django's web framework.
+- **Seven listing categories**, each with its own model, listing page and detail page
+- **User accounts:** sign up and log in with hashed passwords (Django's password hashers)
+- **Post a listing** with title, description, price and images
+- **Moderation:** new car and real-estate listings are saved as unapproved; moderators review them before they go live
+- **Search** across listings
+- Session-based authentication
 
 ## Tech Stack
 
-- **Backend:** Python, Django
+- **Backend:** Python, Django 5
 - **Database:** MySQL
-- **Frontend:** Django Templates, HTML, CSS, JavaScript
-- **Version Control:** Git and GitHub
+- **Frontend:** Django templates, HTML, CSS, JavaScript
+- **Images:** Pillow (`ImageField` uploads)
+
+## Getting Started
+
+### Prerequisites
+- Python 3.12+
+- MySQL 8+
+
+### Setup
+
+```bash
+git clone https://github.com/habibmustapha/Buybay.git
+cd Buybay
+
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+cp .env.example .env              # fill in your own values
+```
+
+Create the database, then export the variables from `.env` (or set them in your shell) and run:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE buybay CHARACTER SET utf8mb4;"
+python manage.py migrate
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000.
+
+### Configuration
+
+All secrets are read from environment variables — nothing sensitive is stored in the code.
+
+| Variable | Purpose |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django secret key |
+| `DJANGO_DEBUG` | `True` for local development |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated host names |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | MySQL connection |
 
 ## Project Structure
 
 ```text
 Buybay/
-├── buybay/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── buybay_logic/
-│   ├── migrations/
-│   ├── static/
-│   ├── templates/
-│   ├── models.py
-│   ├── views.py
+├── buybay/              # Project settings, root URLs, WSGI/ASGI
+├── buybay_logic/        # Main app
+│   ├── models.py        # Client + one model per listing category
+│   ├── views.py         # Pages, auth, posting, moderation
 │   ├── forms.py
-│   └── urls.py
+│   ├── urls.py
+│   ├── templates/
+│   ├── static/
+│   └── migrations/
 ├── manage.py
-├── models.py
-└── README.md
+└── requirements.txt
 ```
 
-## Getting Started
+## What I'd Improve Next
 
-Setup instructions and dependency requirements will be documented after the environment configuration and dependency files are finalized.
+- Replace the custom `Client` model with Django's built-in `User` model and auth views
+- Use a proper moderator role/permission instead of the email-domain check
+- Merge the per-category models into one `Listing` model with a category field
+- Add tests and deploy a live demo
 
-## Security
+## Author
 
-- Keep environment variables and database credentials out of version control.
-- Use a separate environment configuration for local development and production.
-- Never commit secret keys or private credentials.
-
-## Project
-
-Developed as a marketplace web application using Python and Django.
+**Habib Mustapha** — [GitHub](https://github.com/habibmustapha)

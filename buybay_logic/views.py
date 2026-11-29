@@ -3,7 +3,7 @@ from .models import Client,Car,House,Home_appliance,Spar_parts,Clothing,Laptop_p
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from itertools import zip_longest
 from django.contrib.auth import authenticate, login
-from django.contrib.auth.hashers import check_password
+from django.contrib.auth.hashers import check_password, make_password
 
 
 
@@ -100,7 +100,7 @@ def sign(request):
             num_telephone = request.POST.get('num_telephone')
             email = request.POST.get('email')
             password = request.POST.get('password')
-            cli=Client(nom=first_name, prenom=name, num_telephone=num_telephone, email=email, password=password)
+            cli=Client(nom=first_name, prenom=name, num_telephone=num_telephone, email=email, password=make_password(password))
             cli.save()
             return redirect('index.html')
         return render(request,'si.html')
@@ -134,8 +134,7 @@ def log(request):
         except Client.DoesNotExist:
             client = None
 
-        if client is not None :
-            check_password(password, client.password)
+        if client is not None and check_password(password, client.password):
             request.session['client_id'] = client.id
 
             
